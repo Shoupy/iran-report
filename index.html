@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美伊戰爭投資策略報告 2026 Q2–Q3</title>
+<style>
+:root {
+  --dark-blue:#1F3864; --med-blue:#2E5596; --light-blue:#D5E8F0;
+  --accent:#C00000; --gold:#B8860B; --green:#1D6B3B;
+  --orange:#C55A11; --gray:#595959; --light-gray:#F5F7FA;
+  --bullish:#E2EFDA; --bearish:#FCE4D6; --warn:#FFF8E1;
+  --radius:10px; --shadow:0 2px 14px rgba(0,0,0,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Arial','Microsoft JhengHei',sans-serif;font-size:14px;
+  background:var(--light-gray);color:#222;line-height:1.65}
+
+/* ── TOP HEADER ── */
+.top-bar{background:var(--dark-blue);color:#fff;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;height:52px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.top-bar .logo{font-size:15px;font-weight:800;letter-spacing:.5px}
+.top-bar .logo span{color:#5b9bd5}
+.top-bar .meta{font-size:11px;color:#8aafd0}
+.top-bar .print-btn{background:rgba(255,255,255,.12);border:none;color:#fff;
+  padding:5px 14px;border-radius:20px;cursor:pointer;font-size:12px;
+  transition:background .2s}
+.top-bar .print-btn:hover{background:var(--med-blue)}
+
+/* ── TAB NAV ── */
+.tab-nav{background:#fff;border-bottom:2px solid #e0e8f4;
+  display:flex;overflow-x:auto;padding:0 16px;
+  position:sticky;top:52px;z-index:190;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.tab-nav::-webkit-scrollbar{height:3px}
+.tab-nav::-webkit-scrollbar-thumb{background:#ccd8ea;border-radius:2px}
+.tab-btn{padding:13px 18px;border:none;background:none;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--gray);white-space:nowrap;
+  border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab-btn:hover{color:var(--med-blue)}
+.tab-btn.active{color:var(--dark-blue);border-bottom-color:var(--med-blue)}
+.tab-btn .num{display:inline-block;background:var(--light-gray);
+  border-radius:4px;padding:1px 6px;font-size:10px;margin-right:5px}
+.tab-btn.active .num{background:var(--med-blue);color:#fff}
+
+/* ── PANELS ── */
+.panel{display:none;max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.panel.active{display:block}
+
+/* ── COVER PANEL ── */
+.cover-hero{background:linear-gradient(135deg,var(--dark-blue) 0%,#2E5596 70%);
+  border-radius:var(--radius);padding:36px 36px 28px;color:#fff;margin-bottom:18px}
+.cover-hero .badge{font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#8aafd0;margin-bottom:14px}
+.cover-hero h1{font-size:28px;font-weight:900;line-height:1.25;margin-bottom:8px}
+.cover-hero h1 span{color:#5b9bd5}
+.cover-hero .sub{font-size:15px;color:#adc6e8;margin-bottom:24px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta-card{background:rgba(255,255,255,.1);border-radius:7px;
+  padding:12px 16px;border:1px solid rgba(255,255,255,.12)}
+.meta-card .label{font-size:10px;text-transform:uppercase;letter-spacing:1px;
+  color:#8aafd0;margin-bottom:3px}
+.meta-card .val{font-size:13px;font-weight:600;color:#fff}
+.disclaimer-strip{background:rgba(192,0,0,.18);border-left:3px solid var(--accent);
+  border-radius:0 6px 6px 0;padding:10px 14px;font-size:12px;
+  color:#f0c0c0;margin-top:18px}
+
+/* ── SCENARIO SWITCHER ── */
+.scenario-switcher{display:flex;gap:10px;margin-bottom:20px}
+.sc-btn{flex:1;padding:14px 10px;border-radius:8px;border:2px solid;
+  cursor:pointer;text-align:center;transition:all .2s;background:#fff}
+.sc-btn .pct{font-size:24px;font-weight:900;line-height:1}
+.sc-btn .name{font-size:12px;font-weight:700;margin:3px 0}
+.sc-btn .oil{font-size:11px}
+.sc-btn.a{border-color:var(--green);color:var(--green)}
+.sc-btn.b{border-color:var(--med-blue);color:var(--med-blue)}
+.sc-btn.c{border-color:var(--accent);color:var(--accent)}
+.sc-btn.active.a{background:var(--bullish)}
+.sc-btn.active.b{background:var(--light-blue)}
+.sc-btn.active.c{background:var(--bearish)}
+.sc-panel{display:none}
+.sc-panel.active{display:block}
+
+/* ── ACCORDION ── */
+.accordion{border:1px solid #dde6f0;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.acc-head{width:100%;background:#fff;border:none;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;text-align:left;font-weight:700;font-size:14px;
+  color:var(--dark-blue);transition:background .15s}
+.acc-head:hover{background:#f0f5fc}
+.acc-head.open{background:var(--light-blue);color:var(--dark-blue)}
+.acc-head .icon{font-size:11px;transition:transform .25s;color:var(--med-blue)}
+.acc-head.open .icon{transform:rotate(180deg)}
+.acc-head .tag{font-size:11px;font-weight:600;padding:2px 8px;
+  border-radius:12px;margin-left:8px}
+.acc-body{display:none;padding:18px 18px 20px;background:#fff;
+  border-top:1px solid #dde6f0}
+.acc-body.open{display:block}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:8px;box-shadow:var(--shadow);
+  padding:18px;margin-bottom:14px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card-grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.card-grid,.card-grid.three{grid-template-columns:1fr}}
+.stat-card{background:#fff;border-radius:8px;padding:16px;
+  border-left:4px solid var(--med-blue);box-shadow:var(--shadow)}
+.stat-card .val{font-size:22px;font-weight:900;color:var(--dark-blue)}
+.stat-card .lbl{font-size:12px;color:var(--gray);margin-top:3px}
+.stat-card.red{border-left-color:var(--accent)}
+.stat-card.red .val{color:var(--accent)}
+.stat-card.green{border-left-color:var(--green)}
+.stat-card.green .val{color:var(--green)}
+.stat-card.gold{border-left-color:var(--gold)}
+.stat-card.gold .val{color:var(--gold)}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;border-radius:8px;box-shadow:var(--shadow);margin:10px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+thead th{background:var(--dark-blue);color:#fff;padding:10px 13px;
+  font-weight:700;font-size:12px;text-align:left}
+tbody tr:nth-child(even){background:#f0f5fb}
+tbody tr:hover{background:#dbeafe33}
+tbody td{padding:9px 13px;border-bottom:1px solid #e8eef6;vertical-align:top}
+.td-b{font-weight:700;color:var(--dark-blue)}
+.td-g{color:var(--green);font-weight:600}
+.td-r{color:var(--accent);font-weight:600}
+.td-m{color:var(--med-blue);font-weight:600}
+.td-c{text-align:center}
+.td-hl{background:var(--dark-blue)!important;color:#fff!important;
+  font-weight:700;text-align:center}
+
+/* ── LISTS ── */
+ul.lst{list-style:none;padding:0;margin:8px 0 12px}
+ul.lst li{padding:7px 0 7px 20px;position:relative;
+  border-bottom:1px solid #f0f5fb;font-size:13.5px}
+ul.lst li:last-child{border:none}
+ul.lst li::before{content:'●';position:absolute;left:0;
+  color:var(--med-blue);font-size:8px;top:11px}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:8px;padding:14px 18px;margin:12px 0;
+  border:1px solid;font-size:13.5px}
+.callout.info{background:var(--light-blue);border-color:var(--med-blue)}
+.callout.warn{background:var(--warn);border-color:var(--gold)}
+.callout.danger{background:var(--bearish);border-color:var(--accent)}
+.callout.success{background:var(--bullish);border-color:var(--green)}
+.callout h4{font-size:13px;margin-bottom:6px}
+.callout.info h4{color:var(--med-blue)}
+.callout.warn h4{color:var(--gold)}
+.callout.danger h4{color:var(--accent)}
+.callout.success h4{color:var(--green)}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-size:17px;font-weight:800;color:var(--dark-blue);
+  padding-left:12px;border-left:4px solid var(--med-blue);
+  margin:22px 0 12px}
+.sec-sub{font-size:14px;font-weight:700;color:var(--gray);margin:16px 0 8px}
+
+/* ── ALLOC BAR ── */
+.alloc-bar{height:32px;border-radius:8px;display:flex;overflow:hidden;
+  margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.alloc-bar .seg{display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  position:relative;transition:opacity .2s}
+.alloc-bar .seg:hover{opacity:.85}
+.alloc-bar .seg .tooltip{display:none;position:absolute;bottom:110%;
+  background:#333;color:#fff;font-size:11px;padding:4px 8px;
+  border-radius:4px;white-space:nowrap;z-index:10}
+.alloc-bar .seg:hover .tooltip{display:block}
+
+/* ── MONTH TIMELINE ── */
+.month-track{display:flex;gap:0;border-radius:8px;overflow:hidden;
+  margin-bottom:14px;box-shadow:var(--shadow)}
+.month-tab{flex:1;padding:10px 4px;text-align:center;cursor:pointer;
+  font-size:12px;font-weight:700;border:none;transition:all .2s}
+.month-tab:hover{opacity:.85}
+.month-tab.active{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.month-pane{display:none}
+.month-pane.active{display:block}
+
+/* ── STRATEGY CARDS ── */
+.strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:600px){.strat-grid{grid-template-columns:1fr}}
+.strat-card{background:#fff;border-radius:8px;padding:14px 16px;
+  border-top:4px solid var(--med-blue);box-shadow:var(--shadow)}
+.strat-card h4{font-size:13px;color:var(--dark-blue);margin-bottom:6px}
+.strat-card p{font-size:12.5px;color:#444;line-height:1.6}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;
+  border-radius:12px;margin-bottom:7px;font-weight:700}
+.tag.hedge{background:#dbeafe;color:var(--med-blue)}
+.tag.buy{background:var(--bullish);color:var(--green)}
+.tag.sell{background:var(--bearish);color:var(--accent)}
+.tag.warn{background:var(--warn);color:var(--gold)}
+
+/* ── SIGNAL INDICATOR ── */
+.signal-row td:nth-child(2){color:var(--green);font-weight:600}
+.signal-row td:nth-child(3){color:var(--accent);font-weight:600}
+
+/* ── RISK PILLS ── */
+.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.risk-pill{background:#fff;border-radius:8px;padding:14px;
+  border-left:4px solid var(--accent);box-shadow:var(--shadow)}
+.risk-pill.warn{border-left-color:var(--gold)}
+.risk-pill h4{font-size:13px;color:var(--accent);margin-bottom:5px}
+.risk-pill.warn h4{color:var(--gold)}
+.risk-pill p{font-size:12.5px;color:#444}
+
+/* ── PRINT ── */
+@media print{
+  .top-bar,.tab-nav{position:static}
+  .panel{display:block!important;max-width:100%}
+  .acc-body{display:block!important}
+}
+
+/* ── TIMELINE DOT ── */
+.timeline{position:relative;padding-left:28px;margin:8px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;
+  width:2px;background:#dde6f0}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-item::before{content:'';position:absolute;left:-22px;top:5px;
+  width:10px;height:10px;border-radius:50%;background:var(--med-blue);
+  border:2px solid #fff;box-shadow:0 0 0 2px var(--med-blue)}
+.tl-item.red::before{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tl-item.now::before{background:var(--green);box-shadow:0 0 0 2px var(--green);
+  width:13px;height:13px;left:-23px;top:3px}
+.tl-date{font-size:11px;font-weight:700;color:var(--med-blue);margin-bottom:2px}
+.tl-item.red .tl-date{color:var(--accent)}
+.tl-item.now .tl-date{color:var(--green)}
+.tl-text{font-size:13px;color:#333}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">美伊戰爭 <span>投資策略報告</span></div>
+  <div class="meta">2026年3月31日 ｜ 資訊截止：戰爭第30天</div>
+  <button class="print-btn" onclick="window.print()">🖨 列印 / PDF</button>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" data-tab="overview" onclick="switchTab(this,'overview')">
+    <span class="num">★</span>總覽摘要
+  </button>
+  <button class="tab-btn" data-tab="situation" onclick="switchTab(this,'situation')">
+    <span class="num">01</span>當前局勢
+  </button>
+  <button class="tab-btn" data-tab="macro" onclick="switchTab(this,'macro')">
+    <span class="num">02</span>總體經濟
+  </button>
+  <button class="tab-btn" data-tab="scenarios" onclick="switchTab(this,'scenarios')">
+    <span class="num">03</span>三大情境
+  </button>
+  <button class="tab-btn" data-tab="assets" onclick="switchTab(this,'assets')">
+    <span class="num">04</span>資產分析
+  </button>
+  <button class="tab-btn" data-tab="portfolio" onclick="switchTab(this,'portfolio')">
+    <span class="num">05</span>投資組合
+  </button>
+  <button class="tab-btn" data-tab="timeline" onclick="switchTab(this,'timeline')">
+    <span class="num">06</span>操作時程
+  </button>
+  <button class="tab-btn" data-tab="risk" onclick="switchTab(this,'risk')">
+    <span class="num">07</span>風險紀律
+  </button>
+</div>
+
+<!-- ═══════════ PANEL: OVERVIEW ═══════════ -->
+<div class="panel active" id="tab-overview">
+
+  <div class="cover-hero">
+    <div class="badge">機密投資研究報告 ｜ CONFIDENTIAL RESEARCH</div>
+    <h1>美伊戰爭下的<span>投資策略</span></h1>
+    <div class="sub">2026年4月至9月　多資產配置暨操作時程建議</div>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="label">報告日期</div><div class="val">2026年3月31日</div></div>
+      <div class="meta-card"><div class="label">衝突進展</div><div class="val">戰爭第30天</div></div>
+      <div class="meta-card"><div class="label">適用期間</div><div class="val">2026年4月1日 – 9月30日</div></div>
+      <div class="meta-card"><div class="label">受眾</div><div class="val">具備基礎投資知識之個人/機構投資人</div></div>
+    </div>
+    <div class="disclaimer-strip">⚠️ 本報告僅供資訊參考，不構成投資建議。投資涉及風險，請審慎評估，並於必要時諮詢持牌財務顧問。</div>
+  </div>
+
+  <!-- Current Snapshot -->
+  <div class="sec-title">即時市場快照</div>
+  <div class="card-grid three">
+    <div class="stat-card red"><div class="val">$111/桶</div><div class="lbl">布蘭特原油（戰前$70，+59%）</div></div>
+    <div class="stat-card gold"><div class="val">$3,200+</div><div class="lbl">黃金（高位整理，目標$6,000+）</div></div>
+    <div class="stat-card"><div class="val">第30天</div><div class="lbl">衝突持續中，談判陷僵局</div></div>
+  </div>
+
+  <!-- Scenario Summary -->
+  <div class="sec-title">三大情境一覽　<span style="font-size:13px;font-weight:400;color:var(--gray)">點選情境查看摘要</span></div>
+  <div class="scenario-switcher">
+    <button class="sc-btn a active" onclick="switchScenario('a')">
+      <div class="pct">20%</div>
+      <div class="name">情境 A<br>停火協議</div>
+      <div class="oil">$75–90/桶</div>
+    </button>
+    <button class="sc-btn b" onclick="switchScenario('b')">
+      <div class="pct">50%</div>
+      <div class="name">情境 B<br>持續膠著</div>
+      <div class="oil">$100–120/桶</div>
+    </button>
+    <button class="sc-btn c" onclick="switchScenario('c')">
+      <div class="pct">30%</div>
+      <div class="name">情境 C<br>全面升級</div>
+      <div class="oil">$150–200+/桶</div>
+    </button>
+  </div>
+
+  <div class="sc-panel active" id="sc-a">
+    <div class="callout success">
+      <h4>✅ 情境A（20%）— 停火協議達成</h4>
+      <p><strong>觸發：</strong>正式停火協議達成，荷莫茲重新開放，估計4月下旬至5月觸發。<br>
+      <strong>操作建議：</strong>增持航空/旅遊（DAL、UAL、MAR）；減持能源股；黃金可獲利了結20%；科技股反彈布局；迅速止損航空股做空部位。<br>
+      <strong>信號指標：</strong>油價跌破$90、VIX跌至20以下、荷莫茲宣布重開。</p>
+    </div>
+  </div>
+  <div class="sc-panel" id="sc-b">
+    <div class="callout info">
+      <h4>📊 情境B（50%）— 持續膠著（基本假設）</h4>
+      <p><strong>描述：</strong>衝突進入「慢性膠著」，荷莫茲部分恢復（50-70%），談判斷續但無突破，持續3-6個月。<br>
+      <strong>操作建議：</strong>能源股+國防股+黃金並重；配置TIPS對沖通脹；選擇權對沖（SPY Put + VIX Call）；比特幣波段操作。<br>
+      <strong>信號指標：</strong>油價維持$100-120、VIX 25-40之間震盪。</p>
+    </div>
+  </div>
+  <div class="sc-panel" id="sc-c">
+    <div class="callout danger">
+      <h4>🚨 情境C（30%）— 全面升級衝突</h4>
+      <p><strong>描述：</strong>美方恢復全面轟炸能源設施，伊朗完全封鎖海峽，真主黨全面介入，全球衰退風險急升。<br>
+      <strong>操作建議：</strong>大量現金（35%+）、黃金（25%+）、做空大盤（SPY Put）、VIX Call；迴避科技/銀行/航空股；比特幣初期可能避險受益但後段波動劇烈。<br>
+      <strong>信號指標：</strong>油價突破$135、VIX突破45、美軍恢復轟炸聲明。</p>
+    </div>
+  </div>
+
+  <!-- Quick Nav -->
+  <div class="sec-title">快速導覽</div>
+  <div class="card-grid">
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--med-blue)" onclick="switchTab(document.querySelector('[data-tab=situation]'),'situation')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">📍 第一章 當前局勢</div>
+      <div style="font-size:12.5px;color:var(--gray)">衝突時間軸、軍事態勢、外交談判最新狀況</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--orange)" onclick="switchTab(document.querySelector('[data-tab=macro]'),'macro')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">📈 第二章 總體經濟</div>
+      <div style="font-size:12.5px;color:var(--gray)">油價衝擊、通脹滯脹風險、全球GDP影響</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-top:3px solid #7c3aed" onclick="switchTab(document.querySelector('[data-tab=scenarios]'),'scenarios')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">🔮 第三章 三大情境</div>
+      <div style="font-size:12.5px;color:var(--gray)">各情境詳細市場預測、觸發條件、概率依據</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--gold)" onclick="switchTab(document.querySelector('[data-tab=assets]'),'assets')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">💰 第四章 資產分析</div>
+      <div style="font-size:12.5px;color:var(--gray)">原油、黃金、美股輪動、債券、BTC、選擇權策略</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--green)" onclick="switchTab(document.querySelector('[data-tab=portfolio]'),'portfolio')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">🗂 第五章 投資組合</div>
+      <div style="font-size:12.5px;color:var(--gray)">概率加權配置、保守型、積極型建議比例</div>
+    </div>
+    <div class="card" style="cursor:pointer;border-top:3px solid var(--accent)" onclick="switchTab(document.querySelector('[data-tab=timeline]'),'timeline')">
+      <div style="font-weight:700;color:var(--dark-blue);margin-bottom:5px">🗓 第六章 月度時程</div>
+      <div style="font-size:12.5px;color:var(--gray)">4月至9月每月操作建議與觸發條件</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: SITUATION ═══════════ -->
+<div class="panel" id="tab-situation">
+
+  <div class="accordion">
+    <button class="acc-head open" onclick="toggleAcc(this)">
+      📅 衝突時間軸（2025年10月 – 2026年3月31日）
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body open">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2025年10月</div><div class="tl-text">川普表態願與伊朗達成核協議</div></div>
+        <div class="tl-item"><div class="tl-date">2025年12月</div><div class="tl-text">伊朗爆發大規模反政府抗議，通膨超過40%</div></div>
+        <div class="tl-item"><div class="tl-date">2026年1月28日</div><div class="tl-text">川普宣布「龐大艦隊駛向伊朗」，史上最大規模軍力部署</div></div>
+        <div class="tl-item"><div class="tl-date">2026年2月3日</div><div class="tl-text">伊朗革命衛隊試圖奪取美方油輪，遭USS McFaul驅逐</div></div>
+        <div class="tl-item"><div class="tl-date">2026年2月20日</div><div class="tl-text">川普發出10日談判最後通牒</div></div>
+        <div class="tl-item"><div class="tl-date">2026年2月26日</div><div class="tl-text">日內瓦第三輪談判宣告失敗，「距協議甚遠」</div></div>
+        <div class="tl-item red"><div class="tl-date">⚡ 2026年2月28日 — 戰爭爆發</div><div class="tl-text"><strong>美以聯合空襲啟動，哈梅內伊遇難</strong></div></div>
+        <div class="tl-item red"><div class="tl-date">2026年3月2日</div><div class="tl-text">伊朗以數百枚無人機及飛彈反擊以色列及海灣美軍基地</div></div>
+        <div class="tl-item red"><div class="tl-date">🚨 2026年3月4日 — 荷莫茲封鎖</div><div class="tl-text"><strong>伊朗宣布封鎖荷莫茲海峽，全球油市史上最大危機</strong></div></div>
+        <div class="tl-item"><div class="tl-date">2026年3月20日</div><div class="tl-text">川普對伊朗石油實施30日制裁豁免（1.4億桶）以壓低油價</div></div>
+        <div class="tl-item"><div class="tl-date">2026年3月25日</div><div class="tl-text">伊朗拒絕美方停火方案，提出5點反建議（含海峽主權訴求）</div></div>
+        <div class="tl-item"><div class="tl-date">2026年3月30日</div><div class="tl-text">川普聲稱伊朗已同意多數美方條件，但伊朗外長否認</div></div>
+        <div class="tl-item now"><div class="tl-date">📍 2026年3月31日（本報告截止）</div><div class="tl-text">衝突第30天，談判仍陷僵局，停火前景不明</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      ⚔️ 目前軍事態勢
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <ul class="lst">
+        <li>伊朗革命衛隊高層大量傷亡，常規防空能力遭削弱，但仍保有數千枚飛彈及無人機</li>
+        <li>伊朗持續對以色列及海灣地區美軍基地（巴林、卡達、科威特）實施打擊</li>
+        <li>葉門胡塞武裝已公開加入戰局，向以色列發射飛彈，衝突範圍進一步擴大</li>
+        <li>黎巴嫩超過1,116人傷亡，逾六分之一人口流離失所</li>
+        <li>美方目前對伊朗能源基礎設施攻擊實施「暫停」，多次延長，為談判保留空間</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      🤝 外交談判現狀與核心分歧
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="card-grid">
+        <div>
+          <div class="sec-sub" style="color:var(--accent)">美方訴求</div>
+          <ul class="lst"><li>全面核武棄核（去核化路徑）</li><li>停止支持代理武裝（胡塞、真主黨）</li><li>釋放美方人員</li></ul>
+        </div>
+        <div>
+          <div class="sec-sub" style="color:var(--med-blue)">伊朗訴求</div>
+          <ul class="lst"><li><strong>荷莫茲海峽主權保障（核心底線）</strong></li><li>戰爭賠償</li><li>停止刺殺伊朗官員</li></ul>
+        </div>
+      </div>
+      <div class="callout warn">
+        <h4>⚠️ 調解現狀</h4>
+        <p>巴基斯坦、沙烏地阿拉伯、土耳其、埃及積極斡旋。伊朗議會議長表示「不會屈辱地接受談判」，外長聲稱「迄今未與敵方展開任何談判」，與川普說法出入明顯。中國保持模糊、俄羅斯援助有限，均未直接軍事介入。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: MACRO ═══════════ -->
+<div class="panel" id="tab-macro">
+
+  <div class="card-grid three" style="margin-bottom:18px">
+    <div class="stat-card red"><div class="val">+59%</div><div class="lbl">布蘭特原油漲幅（$70→$111）</div></div>
+    <div class="stat-card red"><div class="val">史上最大</div><div class="lbl">石油供應中斷（IEA評估）</div></div>
+    <div class="stat-card gold"><div class="val">+1.0~1.5%</div><div class="lbl">預估額外推升美國CPI</div></div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head open" onclick="toggleAcc(this)">
+      🛢 能源市場衝擊
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body open">
+      <p style="margin-bottom:12px">荷莫茲海峽每日承載全球約<strong>20%的石油、16%的LNG、7%的全球貿易量</strong>，其封鎖是能源史上最嚴重的供應中斷事件，已超越1973年石油危機。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>指標</th><th>戰前</th><th>目前（3/31）</th></tr></thead>
+          <tbody>
+            <tr><td class="td-b">布蘭特原油</td><td>~$70/桶</td><td class="td-r">~$111/桶（+59%）</td></tr>
+            <tr><td class="td-b">荷莫茲過境量</td><td>~2,000萬桶/日</td><td class="td-r">大幅受阻</td></tr>
+            <tr><td class="td-b">能源類股（XLE）</td><td>基準</td><td class="td-g">+25-35%</td></tr>
+            <tr><td class="td-b">航空類股</td><td>基準</td><td class="td-r">-15-25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      📊 通脹滯脹與貨幣政策
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="callout warn">
+        <h4>⚠️ 滯脹風險（Stagflation）</h4>
+        <p>聯準會面臨兩難：升息可對抗通膨但加重衰退風險；降息可刺激經濟但放任通膨失控。預計Fed在2026年下半年維持利率不動，採「等待並觀望」立場。此為近年最嚴峻的貨幣政策環境。</p>
+      </div>
+      <ul class="lst">
+        <li>油價漲幅50%以上，若維持6個月，美國CPI額外推升1.0-1.5個百分點</li>
+        <li>歐元區因能源進口依賴度更高，通膨壓力更甚，ECB可能被迫維持甚至降息</li>
+        <li>亞洲新興市場（尤其能源進口國）面臨匯率貶值與通膨的雙重壓力</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      🌍 全球GDP增長風險
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>地區</th><th>原增長預測</th><th>下修後</th><th>衰退風險</th></tr></thead>
+          <tbody>
+            <tr><td class="td-b">美國</td><td>2.1%</td><td class="td-r">1.2-1.5%</td><td class="td-r">~30%</td></tr>
+            <tr><td class="td-b">歐元區</td><td>1.4%</td><td class="td-r">0.2-0.5%</td><td class="td-r">&gt;50%</td></tr>
+            <tr><td class="td-b">中國</td><td>4.8%</td><td class="td-r">4.0-4.3%</td><td>偏低</td></tr>
+            <tr><td class="td-b">日本</td><td>1.0%</td><td class="td-r">壓力最大</td><td class="td-r">日圓貶值風險</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px;font-size:13px;color:var(--gray)">紅海航道繞道好望角，使歐亞貿易運輸時間增加15-20天，進一步推高供應鏈成本。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: SCENARIOS ═══════════ -->
+<div class="panel" id="tab-scenarios">
+
+  <div class="scenario-switcher">
+    <button class="sc-btn a active" onclick="switchScTab('a')">
+      <div class="pct">20%</div>
+      <div class="name">情境A<br>停火</div>
+    </button>
+    <button class="sc-btn b" onclick="switchScTab('b')">
+      <div class="pct">50%</div>
+      <div class="name">情境B<br>膠著</div>
+    </button>
+    <button class="sc-btn c" onclick="switchScTab('c')">
+      <div class="pct">30%</div>
+      <div class="name">情境C<br>升級</div>
+    </button>
+  </div>
+
+  <!-- SC A -->
+  <div class="sc-panel2 active" id="sc2-a">
+    <div class="callout success"><h4>✅ 概率推導依據</h4><p>川普雖聲稱伊朗同意多數條件，但伊朗內部否認強烈；歷史上中東停火（加薩、葉門、利比亞）成功率低；荷莫茲主權為根本性分歧。30天內達成停火的歷史概率約15-25%，設定為20%。<strong>注意：此概率應隨每週新信息動態更新。</strong></p></div>
+    <div class="sec-sub">觸發條件</div>
+    <ul class="lst">
+      <li>正式停火協議達成，伊朗接受去核化路徑</li>
+      <li>荷莫茲海峽宣布重新開放，石油供應需2-4週完全恢復</li>
+      <li>伊朗後哈梅內伊過渡政府獲國際認可</li>
+      <li>最可能觸發時機：4月下旬至5月中旬</li>
+    </ul>
+    <div class="sec-sub">各資產反應預測</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>資產</th><th>即時（1週）</th><th>中期（1-3月）</th><th>6個月目標</th></tr></thead>
+        <tbody>
+          <tr><td class="td-b">原油（布蘭特）</td><td class="td-r">-15 至 -25%</td><td>回落$75-85</td><td class="td-g">$70-80</td></tr>
+          <tr><td class="td-b">黃金</td><td class="td-r">-5 至 -10%</td><td>$2,800-3,200</td><td class="td-g">$2,600-3,000</td></tr>
+          <tr><td class="td-b">美股S&P500</td><td class="td-g">+5 至 +8%</td><td>全面反彈</td><td class="td-g">回測甚至新高</td></tr>
+          <tr><td class="td-b">航空/旅遊股</td><td class="td-g">+10 至 +20%</td><td>強勢補漲</td><td class="td-g">超越戰前水平</td></tr>
+          <tr><td class="td-b">10年期美債</td><td>殖利率下降</td><td>利率走低</td><td class="td-g">2.8-3.2%</td></tr>
+          <tr><td class="td-b">比特幣</td><td>混沌（±5%）</td><td>跟隨風險偏好</td><td>$80,000-100,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success"><h4>✅ 操作重點</h4><p>停火信號出現時需快速行動：增持航空（DAL/UAL）、旅遊（MAR）；減持能源股至5%；黃金獲利了結20%；買回SPY Put降低對沖成本。注意：停火可能破裂，應預設止損機制。</p></div>
+  </div>
+
+  <!-- SC B -->
+  <div class="sc-panel2" id="sc2-b">
+    <div class="callout info"><h4>📊 概率推導依據</h4><p>「慢性膠著」是中東衝突最常見的歷史模式（參照2006年黎以戰爭、2019-2023年胡塞衝突）。雙方均有維持有限衝突而非全面戰爭的動機。美國面臨通脹政治壓力，會節制升級；伊朗後哈梅內伊政治過渡局面不利全面戰爭。設定為50%。</p></div>
+    <div class="sec-sub">情境描述</div>
+    <p style="font-size:13.5px;margin-bottom:12px">衝突進入「慢性膠著」：荷莫茲部分恢復（50-70%），雙方維持有限軍事行動，談判斷續但無突破，預計持續3-6個月，9月底前可能達成某形式短期停戰。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>資產</th><th>4-5月</th><th>6-7月</th><th>8-9月</th></tr></thead>
+        <tbody>
+          <tr><td class="td-b">原油（布蘭特）</td><td>$105-120</td><td>$100-115</td><td class="td-m">$95-115</td></tr>
+          <tr><td class="td-b">黃金</td><td>$3,200-3,800</td><td>$3,500-4,200</td><td class="td-m">$3,500-5,000</td></tr>
+          <tr><td class="td-b">美股S&P500</td><td>-5至+3%震盪</td><td>分化，防禦強</td><td class="td-r">累積下行5-10%</td></tr>
+          <tr><td class="td-b">能源股（XLE）</td><td class="td-g">強勢</td><td>高位震盪</td><td>區間整理</td></tr>
+          <tr><td class="td-b">國防航太（LMT/RTX）</td><td class="td-g">持續上漲</td><td class="td-g">強勢</td><td class="td-g">高位</td></tr>
+          <tr><td class="td-b">比特幣</td><td>$75,000-110,000</td><td>波動加劇</td><td class="td-m">$80,000-120,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info"><h4>📌 操作重點</h4><p>維持能源股+國防股+黃金的核心配置；SPY Put對沖股票組合；每月滾動更新選擇權到期日；比特幣在$70,000-80,000分批建倉；5月FOMC後根據Fed立場調整債券配置。</p></div>
+  </div>
+
+  <!-- SC C -->
+  <div class="sc-panel2" id="sc2-c">
+    <div class="callout danger"><h4>🚨 概率推導依據</h4><p>全面升級需雙方做出「理性預期外」的決策，但多項高風險觸發點確實存在（核武宣稱、美軍重大傷亡、真主黨全面介入）。2003年伊拉克戰爭升級速度超出多數分析師預期，故以30%（而非更低）評估。此概率應隨每週信息動態更新。</p></div>
+    <div class="sec-sub">觸發條件</div>
+    <ul class="lst">
+      <li>美方宣布重啟對伊朗石油設施轟炸（目前暫停期滿）</li>
+      <li>伊朗或代理武裝對美軍造成重大傷亡（紅線觸發）</li>
+      <li>伊朗完全封鎖海峽並宣布「戰爭動員」</li>
+      <li>黎巴嫩真主黨全面介入，以色列兩線作戰</li>
+    </ul>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>資產</th><th>升級後1週</th><th>第1個月</th><th>6個月</th></tr></thead>
+        <tbody>
+          <tr><td class="td-b">原油（布蘭特）</td><td class="td-r">+20至+30%</td><td class="td-r">$150-180</td><td class="td-r">$150-200+</td></tr>
+          <tr><td class="td-b">黃金</td><td class="td-g">+5至+10%</td><td class="td-g">$4,000-5,000</td><td class="td-g">$5,000-6,000+</td></tr>
+          <tr><td class="td-b">美股S&P500</td><td class="td-r">-5至-10%</td><td class="td-r">-15至-20%</td><td class="td-r">-20至-30%</td></tr>
+          <tr><td class="td-b">美國國債（避險）</td><td class="td-g">殖利率急降</td><td>2.5-3.0%</td><td>3.0-3.5%</td></tr>
+          <tr><td class="td-b">比特幣</td><td class="td-g">+10至+20%</td><td>高度波動</td><td>$60,000-140,000+</td></tr>
+          <tr><td class="td-b">防禦/國防股</td><td class="td-g">+15至+25%</td><td class="td-g">繼續強勢</td><td class="td-g">顯著跑贏</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout danger"><h4>🚨 操作重點</h4><p>提高現金至35%+；黃金至25%+；啟動SPY Put與VIX Call；迴避科技/銀行/航空；比特幣在初期避險拉升時可部分獲利了結。</p></div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: ASSETS ═══════════ -->
+<div class="panel" id="tab-assets">
+
+  <div class="accordion">
+    <button class="acc-head open" onclick="toggleAcc(this)">
+      🛢 原油與能源股
+      <span class="tag buy" style="margin:0 8px">情境B/C受益</span>
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body open">
+      <p style="margin-bottom:10px">荷莫茲海峽掌控全球20%石油、16%LNG。此次衝突為主權爭議而非制裁，解決難度更高。</p>
+      <ul class="lst">
+        <li><strong>能源ETF/個股：</strong>XLE（能源板塊）、XOM、CVX、EOG — 情境B/C首選防禦性持倉</li>
+        <li><strong>天然氣：</strong>歐洲LNG短缺風險，UNG ETF 或 LNG股票（Cheniere Energy）受益</li>
+        <li><strong style="color:var(--accent)">⚠️ 切勿裸做空原油：</strong>荷莫茲主權問題未解前，做空風險極高，建議用多頭價差取代</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      🥇 黃金
+      <span class="tag buy" style="margin:0 8px">全情境防禦</span>
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="card-grid">
+        <div class="stat-card gold"><div class="val">$6,300</div><div class="lbl">摩根大通2026年底目標</div></div>
+        <div class="stat-card gold"><div class="val">$6,000</div><div class="lbl">德意志銀行2026年底目標</div></div>
+      </div>
+      <p style="margin-bottom:10px">黃金初期反應低於預期（美元走強壓制），但中長期受通脹預期、央行持續購金（中國、印度等）支撐。</p>
+      <ul class="lst">
+        <li><strong>實物黃金ETF：</strong>GLD、IAU — 低成本直接暴露</li>
+        <li><strong>黃金礦業股：</strong>GDX（大型礦商）、GDXJ（中小型，高Beta）— 黃金上漲的槓桿放大</li>
+        <li><strong>注意：</strong>礦業股在油價大漲時需考量能源成本上升壓縮利潤率</li>
+        <li><strong>選擇權：</strong>買入GLD深度虛值Call（履約價$340-360，9月到期）作為情境C尾部對沖</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      📈 美股行業輪動
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>行業</th><th>情境A（20%）</th><th>情境B（50%）</th><th>情境C（30%）</th><th>代表標的</th></tr></thead>
+          <tbody>
+            <tr><td class="td-b">能源股</td><td class="td-r">⬇ 修正</td><td class="td-g">⬆ 強勢</td><td class="td-g">⬆⬆ 最強</td><td>XOM, CVX, EOG</td></tr>
+            <tr><td class="td-b">國防/航太</td><td class="td-r">⬇ 修正</td><td class="td-g">⬆ 強勢</td><td class="td-g">⬆⬆ 最強</td><td>LMT, RTX, NOC</td></tr>
+            <tr><td class="td-b">航空/旅遊</td><td class="td-g">⬆⬆ 最強</td><td class="td-r">⬇ 壓力</td><td class="td-r">⬇⬇ 最弱</td><td>DAL, UAL, MAR</td></tr>
+            <tr><td class="td-b">大型科技</td><td class="td-g">⬆ 溫和</td><td class="td-r">⬇ 整理</td><td class="td-r">⬇⬇ 壓力</td><td>AAPL, MSFT, NVDA</td></tr>
+            <tr><td class="td-b">公用事業</td><td>= 平淡</td><td>= 防禦</td><td class="td-g">⬆ 相對強</td><td>NEE, SO, DUK</td></tr>
+            <tr><td class="td-b">必需消費</td><td>= 平淡</td><td>= 防禦</td><td class="td-g">⬆ 相對強</td><td>WMT, COST, PG</td></tr>
+            <tr><td class="td-b">金融（銀行）</td><td class="td-g">⬆ 溫和</td><td class="td-r">⬇⬇ 壓力</td><td class="td-r">⬇⬇ 嚴峻</td><td>JPM, BAC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      💵 債券
+      <span class="tag warn" style="margin:0 8px">傳統邏輯失效</span>
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="callout warn"><h4>⚠️ 注意</h4><p>本次戰爭對債券影響違背傳統避險邏輯：通膨衝擊導致市場拋售債券，美國10年期公債殖利率在衝突後反而上升。</p></div>
+      <ul class="lst">
+        <li><strong>短期美國國庫券（&lt;2年）：</strong>殖利率約4.5-4.8%，相對穩定，可作現金替代品 ✅</li>
+        <li><strong>TIPS（抗通脹債券）：</strong>情境B/C下強力避險工具，通脹補償機制直接受益 ✅</li>
+        <li><strong>長期美國國債（&gt;10年）：</strong>通脹情境下不利；情境C下避險反彈，需視情境靈活應對</li>
+        <li><strong>新興市場債券：</strong>石油進口國（土耳其、印度）財政壓力大，建議減持 ❌</li>
+        <li><strong>高收益債（HY）：</strong>信用利差擴大風險，建議迴避 ❌</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      ₿ 比特幣與加密貨幣
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="callout info"><h4>📌 建倉參考區間</h4><p>3月底BTC約$82,000-88,000，建議建倉區間：<strong>$70,000-80,000分批進場</strong>，倉位不超過整體組合15%。</p></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>情境</th><th>預測區間</th><th>操作邏輯</th></tr></thead>
+          <tbody>
+            <tr><td class="td-b" style="color:var(--green)">情境A（停火）</td><td>$80,000-100,000</td><td>修正後跟隨整體市場反彈</td></tr>
+            <tr><td class="td-b" style="color:var(--med-blue)">情境B（膠著）</td><td>$75,000-120,000</td><td>高波動，適合波段操作</td></tr>
+            <tr><td class="td-b" style="color:var(--accent)">情境C（升級）</td><td>$60,000-140,000+</td><td>初期避險需求，後段跟隨衰退波動</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="acc-head" onclick="toggleAcc(this)">
+      📋 選擇權策略（執行價位參考）
+      <span class="tag hedge" style="margin:0 8px">含3月31日基準價</span>
+      <span class="icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="callout info" style="margin-bottom:14px">
+        <h4>參考基準價位（截至2026年3月31日）</h4>
+        <p>SPY ~$510-530 ｜ GLD ~$290-300 ｜ USO ~$75-80 ｜ VIX ~$28-32 ｜ BTC ~$82,000-88,000 ｜ UAL ~$60 ｜ DAL ~$42</p>
+      </div>
+      <div class="strat-grid">
+        <div class="strat-card">
+          <div class="tag hedge">避險</div>
+          <h4>策略一：SPY 保護性Put</h4>
+          <p>買入SPY 9月到期 $460-475 Put（約10%價外）。費用約保護倉位市值的2-4%，大盤下跌15%以上時Delta大幅提高，有效對沖下行風險。</p>
+        </div>
+        <div class="strat-card">
+          <div class="tag buy">看漲</div>
+          <h4>策略二：原油多頭價差</h4>
+          <p>買入USO $90 Call，同時賣出$105 Call，形成$15獲利空間的牛市價差，降低單純買Call的時間成本。</p>
+        </div>
+        <div class="strat-card">
+          <div class="tag hedge">尾部對沖</div>
+          <h4>策略三：黃金深度虛值Call</h4>
+          <p>買入GLD 9月到期 $340-360 Call（20-25%價外）。成本低（組合1-2%），情境C下回報豐厚。為「彩票型對沖」。</p>
+        </div>
+        <div class="strat-card">
+          <div class="tag hedge">波動率</div>
+          <h4>策略四：VIX Call</h4>
+          <p>買入VIX Call 履約價$40-45（6-9月到期）。VIX目前~28-32，情境C下可能飆至50-80，組合投入0.5-1.5%。</p>
+        </div>
+        <div class="strat-card" style="border-top-color:var(--accent)">
+          <div class="tag sell">做空</div>
+          <h4>策略五：航空股Put</h4>
+          <p>買入UAL $50 Put（3-6個月到期）。油價高企直接壓縮航空利潤率。情境A發生時需迅速止損。</p>
+        </div>
+        <div class="strat-card" style="border-top-color:var(--green)">
+          <div class="tag buy">情境A押注</div>
+          <h4>策略六：停火押注 Call</h4>
+          <p>停火信號出現時，買入DAL/UAL 1-2個月Call。停火1週內航空股可反彈10-20%，最大損失僅期權金（組合1%以內）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: PORTFOLIO ═══════════ -->
+<div class="panel" id="tab-portfolio">
+
+  <div class="sec-title">概率加權基礎配置</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>資產類別</th><th>情境A（20%）</th><th>情境B（50%）</th><th>情境C（30%）</th><th>⭐ 加權建議</th></tr></thead>
+      <tbody>
+        <tr><td class="td-b">現金及短期國債</td><td class="td-c">10%</td><td class="td-c">20%</td><td class="td-c">35%</td><td class="td-hl">22%</td></tr>
+        <tr><td class="td-b">能源股（XLE/個股）</td><td class="td-c">5%</td><td class="td-c">20%</td><td class="td-c">20%</td><td class="td-hl">17%</td></tr>
+        <tr><td class="td-b">黃金（GLD/IAU/GDX）</td><td class="td-c">5%</td><td class="td-c">15%</td><td class="td-c">25%</td><td class="td-hl">16%</td></tr>
+        <tr><td class="td-b">美股防禦板塊</td><td class="td-c">10%</td><td class="td-c">15%</td><td class="td-c">15%</td><td class="td-hl">14%</td></tr>
+        <tr><td class="td-b">美股科技/成長股</td><td class="td-c">25%</td><td class="td-c">10%</td><td class="td-c">0%</td><td class="td-hl">10%</td></tr>
+        <tr><td class="td-b">國防航太股</td><td class="td-c">5%</td><td class="td-c">10%</td><td class="td-c">15%</td><td class="td-hl">10%</td></tr>
+        <tr><td class="td-b">TIPS（抗通脹債券）</td><td class="td-c">5%</td><td class="td-c">10%</td><td class="td-c">10%</td><td class="td-hl">9%</td></tr>
+        <tr><td class="td-b">比特幣（BTC）</td><td class="td-c">10%</td><td class="td-c">10%</td><td class="td-c">5%</td><td class="td-hl">9%</td></tr>
+        <tr><td class="td-b">航空/旅遊（情境A押注）</td><td class="td-c">15%</td><td class="td-c">0%</td><td class="td-c">0%</td><td class="td-hl">3%</td></tr>
+        <tr><td class="td-b">選擇權對沖預算</td><td class="td-c">0%</td><td class="td-c">2-3%</td><td class="td-c">5-8%</td><td class="td-hl">3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin:14px 0 6px;font-weight:700;color:var(--dark-blue)">加權建議配置視覺化</div>
+  <div class="alloc-bar">
+    <div class="seg" style="width:22%;background:#2E5596">現金<br>22%<div class="tooltip">現金+短期國債 22%</div></div>
+    <div class="seg" style="width:17%;background:#C55A11">能源<br>17%<div class="tooltip">能源股（XLE/XOM/CVX）17%</div></div>
+    <div class="seg" style="width:16%;background:#B8860B">黃金<br>16%<div class="tooltip">黃金ETF+礦業股 16%</div></div>
+    <div class="seg" style="width:14%;background:#1F3864">防禦<br>14%<div class="tooltip">公用事業+必需消費品 14%</div></div>
+    <div class="seg" style="width:10%;background:#4472C4">科技<br>10%<div class="tooltip">大型科技股 10%</div></div>
+    <div class="seg" style="width:10%;background:#444">國防<br>10%<div class="tooltip">國防航太股（LMT/RTX/NOC）10%</div></div>
+    <div class="seg" style="width:9%;background:#3a6186">TIPS<br>9%<div class="tooltip">抗通脹債券 9%</div></div>
+    <div class="seg" style="width:9%;background:#f7931a">BTC<br>9%<div class="tooltip">比特幣 9%</div></div>
+    <div class="seg" style="width:3%;background:#999">3%<div class="tooltip">其他（航空押注/對沖）3%</div></div>
+  </div>
+
+  <div class="card-grid" style="margin-top:22px">
+    <div class="accordion" style="margin:0">
+      <button class="acc-head" onclick="toggleAcc(this)" style="border-radius:8px;border:1px solid #dde6f0">
+        🛡 保守型組合（低風險承受度）<span class="icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <ul class="lst">
+          <li>40% 現金及短期美國國庫券（殖利率約4.5-4.8%）</li>
+          <li>20% TIPS（通脹保護）</li>
+          <li>15% 黃金ETF（GLD/IAU）</li>
+          <li>15% 公用事業+必需消費品（防禦性股息）</li>
+          <li>10% 能源股（XOM/CVX）</li>
+          <li><strong>附加：</strong>1-2%預算買SPY Put對沖</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion" style="margin:0">
+      <button class="acc-head" onclick="toggleAcc(this)" style="border-radius:8px;border:1px solid #dde6f0">
+        🚀 積極型組合（高風險承受度）<span class="icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <ul class="lst">
+          <li>15% 現金（機動待命）</li>
+          <li>25% 能源股+國防航太股</li>
+          <li>20% 黃金（GLD 10% + GDX 10%）</li>
+          <li>15% 比特幣（$70,000-80,000分批建倉）</li>
+          <li>10% 科技股（大型為主）</li>
+          <li>10% TIPS</li>
+          <li>5% VIX Call + GLD深度虛值Call</li>
+          <li><strong>附加：</strong>航空股Put空頭對沖</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: TIMELINE ═══════════ -->
+<div class="panel" id="tab-timeline">
+
+  <div class="month-track">
+    <button class="month-tab active" style="background:#2E5596;color:#fff" onclick="switchMonth(this,'apr')">4月</button>
+    <button class="month-tab" style="background:#C55A11;color:#fff" onclick="switchMonth(this,'may')">5月</button>
+    <button class="month-tab" style="background:#5a3d8f;color:#fff" onclick="switchMonth(this,'jun')">6月</button>
+    <button class="month-tab" style="background:#C00000;color:#fff" onclick="switchMonth(this,'jul')">7-8月</button>
+    <button class="month-tab" style="background:#1D6B3B;color:#fff" onclick="switchMonth(this,'sep')">9月</button>
+  </div>
+
+  <div class="month-pane active" id="mp-apr">
+    <div class="callout info"><h4>4月 ｜ 觀望期：確認情境、建立基礎倉位（衝突第30-60天）</h4><p>最高度不確定性期。目標：建立防禦性倉位（約70%），保留30%現金待機。</p></div>
+    <ul class="lst">
+      <li><strong>油價監控：</strong>$100-120 = 情境B；跌破$90 = 情境A信號；突破$130 = 情境C升溫</li>
+      <li><strong>關鍵觀察：</strong>荷莫茲通航狀態、巴基斯坦/沙烏地調解進展、伊朗國內政局</li>
+      <li><strong>選擇權：</strong>買入5-6月SPY Put（$460-475）；買入6月GLD Call</li>
+      <li><strong>停損設定：</strong>能源股跌破成本10%則檢討；比特幣跌破$65,000 = 減持至5%</li>
+    </ul>
+    <div class="callout" style="background:#f5f5f5;border-color:#aaa;border:1px solid #ccc">
+      <h4 style="color:var(--gray)">📋 4月底「無明確信號」時的預設行動</h4>
+      <p>若油價仍在$100-120、談判無突破亦無明顯升級，<strong>維持情境B基礎配置，不做重大調整</strong>。將短期選擇權滾動至7-8月到期，補足對沖預算至3%。</p>
+    </div>
+  </div>
+
+  <div class="month-pane" id="mp-may">
+    <div class="callout warn"><h4>5月 ｜ 關鍵決策點：依情境信號調整配置（衝突第60-90天）</h4><p>情境輪廓應更清晰，為主動調倉的黃金窗口。</p></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>情境信號</th><th>操作行動</th></tr></thead>
+        <tbody>
+          <tr><td class="td-g td-b">情境A信號（停火跡象）</td><td>快速增持航空（DAL/UAL）；減持能源股至5-10%；買回SPY Put降低對沖成本</td></tr>
+          <tr><td class="td-m td-b">情境B持續</td><td>維持配置；滾動選擇權至7-8月；能源股高位可獲利了結25%</td></tr>
+          <tr><td class="td-r td-b">情境C信號（升級跡象）</td><td>現金提升至35%；黃金增至25%；買入VIX Call；減持成長股</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="lst">
+      <li><strong>重要事件：</strong>Fed 5月FOMC會議 — 政策立場對債券及股市有關鍵影響</li>
+      <li><strong>比特幣：</strong>維持$80,000以上可加碼；跌破$70,000 = 等待更好進場點</li>
+    </ul>
+  </div>
+
+  <div class="month-pane" id="mp-jun">
+    <div class="callout" style="background:#f3e8ff;border-color:#7c3aed;border:1px solid"><h4 style="color:#5a3d8f">6月 ｜ 中途評估：消耗戰或轉機（衝突第90-120天）</h4><p>準備下半年操作框架。</p></div>
+    <ul class="lst">
+      <li><strong>監控：</strong>美國Q2 GDP初估（衰退信號 → 增加現金、減持股票）</li>
+      <li><strong>監控：</strong>伊朗核武進程相關消息（宣稱核武能力 = 啟動全面情境C應對）</li>
+      <li><strong>操作：</strong>滾動選擇權至9月到期；若油價仍在$100+可獲利了結20%能源股</li>
+      <li><strong>黃金再平衡：</strong>若黃金累積漲幅超過30%，獲利了結20%倉位</li>
+      <li><strong>注意：</strong>6月為美國財報季前夕，企業盈利預期下修壓力將反映在股市</li>
+    </ul>
+  </div>
+
+  <div class="month-pane" id="mp-jul">
+    <div class="callout danger"><h4>7-8月 ｜ 財報壓力期：高度警戒</h4><p>美國Q2財報密集發布，能源通脹對企業盈利全面浮現，波動性預計升高。</p></div>
+    <ul class="lst">
+      <li><strong>操作：</strong>財報前1週避免重倉個股；財報後根據forward guidance決定加碼或減碼</li>
+      <li><strong>能源股：</strong>若油價在$100-115維持，Q2盈利將亮眼，財報後可追高至下一阻力位</li>
+      <li><strong>航空股：</strong>Q2財報揭示燃油成本影響，若業績低於預期，Put獲利了結</li>
+      <li><strong>VIX策略：</strong>若VIX從~28回落至20以下，重新買入VIX Call（成本更低）</li>
+      <li><strong>⚠️ Fed 7月會議：</strong>若Fed發出升息信號（通脹頑固），股市可能大跌 → 立即啟動情境C應對方案</li>
+    </ul>
+  </div>
+
+  <div class="month-pane" id="mp-sep">
+    <div class="callout success"><h4>9月 ｜ 結算月：評估成果、準備轉換策略</h4><p>本報告適用期最後一個月，衝突第180-210天。</p></div>
+    <ul class="lst">
+      <li><strong>操作：</strong>9月到期選擇權在本月到期，評估是否滾動至12月</li>
+      <li><strong>再平衡：</strong>全面檢視各倉位，歸因分析哪些操作有效、哪些需改進</li>
+      <li><strong>停火進展：</strong>若衝突仍未停火，考慮此為「新常態」，重新評估長期資產配置</li>
+      <li><strong>Q4展望：</strong>若衝突和緩跡象出現，提前布局情境A受益資產（航空、旅遊、消費）</li>
+    </ul>
+  </div>
+
+  <!-- Signal Table -->
+  <div class="sec-title" style="margin-top:28px">情境切換的操作信號</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>監控指標</th><th>✅ 情境A（停火）信號</th><th>🚨 情境C（升級）信號</th></tr></thead>
+      <tbody class="signal-row">
+        <tr><td class="td-b">布蘭特油價</td><td>跌破$90/桶</td><td>突破$135/桶</td></tr>
+        <tr><td class="td-b">荷莫茲海峽</td><td>宣布重新開放</td><td>完全封鎖並伴隨交火</td></tr>
+        <tr><td class="td-b">金價</td><td>跌破$3,000/盎司</td><td>突破$4,000/盎司</td></tr>
+        <tr><td class="td-b">VIX恐慌指數</td><td>下跌至20以下</td><td>突破45</td></tr>
+        <tr><td class="td-b">美元指數（DXY）</td><td>走弱（風險偏好回升）</td><td>急速走強（避險需求）</td></tr>
+        <tr><td class="td-b">談判消息</td><td>確認停火框架協議</td><td>談判破裂聲明</td></tr>
+        <tr><td class="td-b">美軍動態</td><td>暫停轟炸延長消息</td><td>恢復轟炸伊朗能源設施</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL: RISK ═══════════ -->
+<div class="panel" id="tab-risk">
+
+  <div class="sec-title">主要尾部風險</div>
+  <div class="risk-grid">
+    <div class="risk-pill"><h4>☢️ 核武風險</h4><p>伊朗若宣稱具備核能力，市場將出現無法預測的非線性反應（所有模型失效），需立即切換至全面防守模式。</p></div>
+    <div class="risk-pill"><h4>💸 美元流動性危機</h4><p>若全球拋售美元資產（中俄帶動），可能觸發類2008年的流動性危機，現金反而不安全。</p></div>
+    <div class="risk-pill"><h4>🪤 停火「陷阱彈跳」</h4><p>停火協議在中東歷史上多次失敗（加薩、葉門等），應避免在未確認情況下大幅做多風險資產。</p></div>
+    <div class="risk-pill"><h4>🗳 美國政治因素</h4><p>川普面臨2026年期中選舉壓力，國內高油價可能促使更快停火，也可能促使更激進的軍事行動以轉移注意力。</p></div>
+    <div class="risk-pill"><h4>🇨🇳 中國介入風險</h4><p>若中國對伊朗提供軍事援助，局勢將質變，所有情境概率需全面重估，當前分析框架全部失效。</p></div>
+    <div class="risk-pill warn"><h4>⚠️ 伊朗新領袖因素</h4><p>後哈梅內伊時代的新最高領袖尚未確立，政治過渡期可能出現更為強硬或更願意和解的領袖，方向難以預測。</p></div>
+  </div>
+
+  <div class="sec-title">心理偏誤警示</div>
+  <div class="card-grid">
+    <div class="card" style="border-left:4px solid var(--accent)"><strong style="color:var(--accent)">⚠️ 可得性偏誤</strong><p style="margin-top:6px;font-size:13px">近期戰爭新聞過度影響判斷，應以概率分析為主，不要因為「每天看到戰爭新聞」就誤判衝突升級概率。</p></div>
+    <div class="card" style="border-left:4px solid var(--accent)"><strong style="color:var(--accent)">⚠️ 確認偏誤</strong><p style="margin-top:6px;font-size:13px">不要只搜索支持自己觀點的信息，應主動尋找反面論據。情境B的投資人也要認真評估情境A的可能性。</p></div>
+    <div class="card" style="border-left:4px solid var(--gold)"><strong style="color:var(--gold)">⚠️ 過度交易</strong><p style="margin-top:6px;font-size:13px">地緣風險期間市場波動大，不應因每條新聞頻繁換手。建議每月評估一次，而非每日調整。</p></div>
+    <div class="card" style="border-left:4px solid var(--gold)"><strong style="color:var(--gold)">⚠️ 錨定效應</strong><p style="margin-top:6px;font-size:13px">不應以戰前股價作為「公允價值」的錨點，現在是全新的風險定價環境，舊的目標價位可能不再適用。</p></div>
+  </div>
+
+  <div class="sec-title">操作紀律</div>
+  <ul class="lst">
+    <li>為每一個倉位設定明確的停損點，並嚴格執行</li>
+    <li>不要讓單一資產占投資組合超過20%</li>
+    <li>選擇權對沖預算不應超過整體組合的5-8%</li>
+    <li>定期（每月）重新評估情境概率，根據新信息調整</li>
+    <li>保留至少15-20%的現金或流動性資產，以應對突發機會或危機</li>
+    <li>情境切換時分批操作，而非一次全倉換向</li>
+  </ul>
+
+  <div style="background:var(--dark-blue);border-radius:8px;padding:20px 24px;margin-top:20px;color:#8aafd0;font-size:12px;line-height:1.8">
+    <div style="color:#fff;font-weight:700;margin-bottom:8px">⚠️ 重要免責聲明</div>
+    <p>本報告僅供資訊參考之用，不構成任何形式的投資建議、招攬或邀約。所有情境分析、概率評估及價格預測均為基於現有資訊的假設性推演，不保證任何準確性。地緣政治事件高度不可預測，任何模型均無法完整涵蓋所有可能結果，投資人須自行承擔投資風險。選擇權及槓桿類投資工具存在損失全部投入本金的風險，不適合所有投資人。進行此類操作前，請確保充分了解相關風險並諮詢持牌顧問。所有數字資料截至2026年3月31日，此後情況可能已發生重大變化。</p>
+    <div style="text-align:center;color:#5b9bd5;margin-top:12px;letter-spacing:2px">— 報告完畢 ｜ 2026年3月31日 —</div>
+  </div>
+</div>
+
+<script>
+// ── TAB SWITCH ──
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── SCENARIO SWITCHER (overview) ──
+function switchScenario(sc) {
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.sc-btn.' + sc).classList.add('active');
+  document.getElementById('sc-' + sc).classList.add('active');
+}
+
+// ── SCENARIO TAB (scenarios panel) ──
+function switchScTab(sc) {
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.sc-panel2').forEach(p => p.classList.remove('active'));
+  // Only target buttons inside the scenarios panel
+  const btns = document.querySelectorAll('#tab-scenarios .sc-btn');
+  btns.forEach(b => {
+    if (b.classList.contains(sc)) b.classList.add('active');
+  });
+  document.getElementById('sc2-' + sc).classList.add('active');
+}
+
+// ── ACCORDION ──
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// ── MONTH SWITCH ──
+function switchMonth(btn, id) {
+  document.querySelectorAll('.month-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.month-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('mp-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>
